@@ -4,6 +4,8 @@
  * Test: Drago\Keycloak\DI\KeycloakExtension
  */
 
+use Drago\Keycloak\Admin\FieldMap;
+use Drago\Keycloak\Admin\UserDirectory;
 use Drago\Keycloak\DI\KeycloakExtension;
 use Drago\Keycloak\KeycloakSessions;
 use Drago\Keycloak\Pkce;
@@ -115,6 +117,68 @@ test('A public client works without a secret, sends no client_secret and passes 
 	Assert::same('client', $body['client_id']);
 	Assert::false(isset($body['client_secret']));
 	Assert::same('verifier-1', $body['code_verifier']);
+});
+
+
+test('Without admin there is no directory', function () {
+	Assert::null(createContainer(Config)->getByType(UserDirectory::class, false));
+});
+
+
+/** The fields of the FieldMap of the registered UserDirectory. */
+function directoryFields(Container $container): mixed
+{
+	$directory = $container->getByType(UserDirectory::class);
+	Assert::type(UserDirectory::class, $directory);
+	$fields = Assert::with($directory, fn() => $this->fields);
+	Assert::type(FieldMap::class, $fields);
+	return Assert::with($fields, fn() => $this->fields);
+}
+
+
+test('The admin client registers the directory with the default fields and the configured ones', function () {
+	$container = createContainer(Config . '
+		admin:
+			clientId: directory
+			clientSecret: secret
+		directory:
+			fields:
+				department: attributes.department
+			searchBy: [department]
+	');
+
+	Assert::same([
+		'department' => 'attributes.department',
+		'name' => ['firstName', 'lastName'],
+		'email' => 'email',
+	], directoryFields($container));
+});
+
+
+test('A configured field replaces the default one, a list is not appended to the default list', function () {
+	$container = createContainer(Config . '
+		admin:
+			clientId: directory
+			clientSecret: secret
+		directory:
+			fields:
+				name: [displayName]
+				email: attributes.mail
+	');
+
+	Assert::same(['name' => ['displayName'], 'email' => 'attributes.mail'], directoryFields($container));
+});
+
+
+test('The admin client requires its secret', function () {
+	Assert::exception(
+		fn() => createContainer(Config . '
+		admin:
+			clientId: directory
+		'),
+		Nette\DI\InvalidConfigurationException::class,
+		"The mandatory item 'keycloak%a%admin%a%clientSecret' is missing.",
+	);
 });
 
 
