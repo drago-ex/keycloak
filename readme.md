@@ -174,11 +174,11 @@ keycloak:
 		# id, ...) or attributes.<name> (the first value); a list joins the values with a space.
 		# Merged with the defaults name: [firstName, lastName] and email: email.
 		fields:
-			personalNumber: attributes.personalNumber
+			employeeNumber: attributes.employeeNumber
 			department: attributes.department
 
 		# fields searched exactly besides the full-text search of Keycloak (username, email, first and last name)
-		searchBy: [personalNumber]
+		searchBy: [employeeNumber]
 
 		limit: 20          # default number of results of search()
 		enabledOnly: true  # search() and findBy() leave out disabled users
@@ -190,7 +190,7 @@ With `admin` the extension registers `Drago\Keycloak\Admin\UserDirectory`:
 use Drago\Keycloak\Admin\UserDirectory;
 
 $users = $directory->search('novak');                    // list<DirectoryUser>, exact matches of searchBy first
-$user = $directory->findBy('personalNumber', '12345');   // ?DirectoryUser, only one exact match
+$user = $directory->findBy('employeeNumber', '12345');   // ?DirectoryUser, only one exact match
 $user = $directory->findBy('email', 'jana@example.com');
 $user = $directory->find($keycloakId);                   // by the id (sub), also a disabled user
 

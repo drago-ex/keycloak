@@ -22,7 +22,7 @@ require __DIR__ . '/../../bootstrap.php';
 const Fields = [
 	'name' => ['firstName', 'lastName'],
 	'email' => 'email',
-	'personalNumber' => 'attributes.personalNumber',
+	'employeeNumber' => 'attributes.employeeNumber',
 	'department' => 'attributes.department',
 ];
 
@@ -49,7 +49,7 @@ function kcUser(string $id, string $first, string $last, string $number, bool $e
 		'lastName' => $last,
 		'email' => strtolower($first) . '@example.com',
 		'enabled' => $enabled,
-		'attributes' => ['personalNumber' => [$number], 'department' => ['FIN', 'HR']],
+		'attributes' => ['employeeNumber' => [$number], 'department' => ['FIN', 'HR']],
 	];
 }
 
@@ -59,7 +59,7 @@ function kcUser(string $id, string $first, string $last, string $number, bool $e
  * @param list<array{request: RequestInterface}> $history
  * @param list<string> $searchBy
  */
-function directory(array $responses, ?array &$history, array $searchBy = ['personalNumber'], bool $enabledOnly = true): UserDirectory
+function directory(array $responses, ?array &$history, array $searchBy = ['employeeNumber'], bool $enabledOnly = true): UserDirectory
 {
 	$history = [];
 	$stack = HandlerStack::create(new MockHandler($responses));
@@ -90,7 +90,7 @@ test('The fields are mapped from the keys and the attributes of the user', funct
 	Assert::same([
 		'name' => 'Jana Nováková',
 		'email' => 'jana@example.com',
-		'personalNumber' => '123',
+		'employeeNumber' => '123',
 		'department' => 'FIN',
 		'missing' => null,
 		'login' => 'jana',
@@ -119,7 +119,7 @@ test('The service account signs in once, search sends the exact field first and 
 
 	Assert::same('/admin/realms/Company/users', $exact->getUri()->getPath());
 	Assert::same('Bearer token-1', $exact->getHeaderLine('Authorization'));
-	Assert::same(['q' => 'personalNumber:123', 'max' => '20', 'briefRepresentation' => 'false', 'enabled' => 'true'], query($exact));
+	Assert::same(['q' => 'employeeNumber:123', 'max' => '20', 'briefRepresentation' => 'false', 'enabled' => 'true'], query($exact));
 	Assert::same(['search' => '123', 'max' => '20', 'briefRepresentation' => 'false', 'enabled' => 'true'], query($search));
 	Assert::same('Bearer token-1', $search->getHeaderLine('Authorization'));
 });
@@ -143,11 +143,11 @@ test('findBy returns only one exact match', function () {
 		json([kcUser('u1', 'Jana', 'Nováková', '9')]),
 	], $history);
 
-	Assert::null($directory->findBy('personalNumber', '123'));
-	$user = $directory->findBy('personalNumber', '123');
+	Assert::null($directory->findBy('employeeNumber', '123'));
+	$user = $directory->findBy('employeeNumber', '123');
 	Assert::type(DirectoryUser::class, $user);
 	Assert::same('u2', $user->id);
-	Assert::null($directory->findBy('personalNumber', '123'));
+	Assert::null($directory->findBy('employeeNumber', '123'));
 	$user = $directory->findBy('email', 'JANA@example.com');
 	Assert::type(DirectoryUser::class, $user);
 	Assert::same('u1', $user->id);
@@ -155,7 +155,7 @@ test('findBy returns only one exact match', function () {
 		['email' => 'JANA@example.com', 'exact' => 'true', 'max' => '2', 'briefRepresentation' => 'false', 'enabled' => 'true'],
 		query($history[4]['request']),
 	);
-	Assert::null($directory->findBy('personalNumber', ''));
+	Assert::null($directory->findBy('employeeNumber', ''));
 
 	Assert::exception(
 		fn() => $directory->findBy('name', 'Jana'),

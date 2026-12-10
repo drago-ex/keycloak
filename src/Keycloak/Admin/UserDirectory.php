@@ -28,7 +28,7 @@ class UserDirectory
 
 	/**
 	 * The users whose username, email, first or last name contains the query (the search of Keycloak), the exact
-	 * matches of the fields "searchBy" (e.g. the personal number) first.
+	 * matches of the fields "searchBy" (e.g. the employee number) first.
 	 * @return list<DirectoryUser>
 	 * @throws AdminException
 	 */
@@ -65,7 +65,7 @@ class UserDirectory
 
 
 	/**
-	 * The user whose field has the value (case-insensitive), e.g. findBy('personalNumber', '12345'); null when there
+	 * The user whose field has the value (case-insensitive), e.g. findBy('employeeNumber', '12345'); null when there
 	 * is none, or more than one (the value does not identify a user).
 	 * @throws AdminException
 	 * @throws InvalidArgumentException when Keycloak cannot search by the field
