@@ -243,3 +243,59 @@ test('enabledOnly: false keeps the disabled users and does not filter in Keycloa
 	Assert::same(['u3'], array_map(fn($user) => $user->id, $directory->search('off')));
 	Assert::false(isset(query($history[1]['request'])['enabled']));
 });
+
+
+test('findBy email falls back to the full-text search of the part before @ (LDAP without import)', function () {
+	$directory = directory([
+		token(),
+		json([]),
+		json([kcUser('u1', 'Jana', 'Nováková', '1'), kcUser('u5', 'Janabeth', 'Malá', '2')]),
+	], $history, []);
+
+	$user = $directory->findBy('email', 'jana@example.com');
+	Assert::type(DirectoryUser::class, $user);
+	Assert::same('u1', $user->id);
+	Assert::same(
+		['email' => 'jana@example.com', 'exact' => 'true', 'max' => '2', 'briefRepresentation' => 'false', 'enabled' => 'true'],
+		query($history[1]['request']),
+	);
+	Assert::same(
+		['search' => 'jana', 'max' => '100', 'briefRepresentation' => 'false', 'enabled' => 'true'],
+		query($history[2]['request']),
+	);
+});
+
+
+test('The full-text search text: the part of an email before @, the whole value of another key, none for an attribute', function () {
+	$map = new FieldMap(Fields + ['login' => 'username', 'surname' => 'lastName', 'id' => 'id']);
+	Assert::same('jana', $map->searchText('email', 'jana@example.com'));
+	Assert::null($map->searchText('email', '@example.com'));
+	Assert::same('jana.n', $map->searchText('login', 'jana.n'));
+	Assert::same('Nováková', $map->searchText('surname', 'Nováková'));
+	Assert::null($map->searchText('employeeNumber', '123'));
+	Assert::null($map->searchText('name', 'Jana Nováková'));
+	Assert::null($map->searchText('id', 'u1'));
+	Assert::null($map->searchText('unknown', 'x'));
+});
+
+
+test('findBy an attribute does not fall back to the full-text search', function () {
+	$directory = directory([token(), json([])], $history, []);
+	Assert::null($directory->findBy('employeeNumber', '123'));
+	Assert::count(2, $history);
+});
+
+
+test('search with @ that finds nothing is searched by the part before @, only matching emails stay', function () {
+	$directory = directory([
+		token(),
+		json([]),
+		json([kcUser('u1', 'Jana', 'Nováková', '1'), kcUser('u6', 'Jan', 'Malý', '2')]),
+	], $history, []);
+
+	Assert::same(['u1'], array_map(fn($user) => $user->id, $directory->search('jana@exa')));
+	Assert::same(
+		['search' => 'jana', 'max' => '100', 'briefRepresentation' => 'false', 'enabled' => 'true'],
+		query($history[2]['request']),
+	);
+});

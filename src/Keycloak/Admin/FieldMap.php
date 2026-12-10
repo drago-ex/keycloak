@@ -84,6 +84,24 @@ final readonly class FieldMap
 
 
 	/**
+	 * The text of the full-text search of Keycloak that also finds the user of the value, when the exact query does
+	 * not: with an LDAP federation without import, Keycloak asks LDAP, whose attribute behind the email may differ
+	 * from the email it returns. The full-text search finds an email by the part before "@", the other keys by the
+	 * whole value. Null for an attribute (not in the full-text search) or another key.
+	 */
+	public function searchText(string $field, string $value): ?string
+	{
+		$path = $this->fields[$field] ?? null;
+		if (!is_string($path) || !in_array($path, self::ExactKeys, true)) {
+			return null;
+		}
+
+		$text = $path === 'email' ? strstr($value, '@', true) : $value;
+		return $text !== false && $text !== '' ? $text : null;
+	}
+
+
+	/**
 	 * The value of a path of the user representation, null when it is not set or empty.
 	 * @param array<mixed> $user
 	 */
