@@ -28,12 +28,16 @@ Use this file as package-specific guidance when working in this repository. Keep
   the defaults `name`/`email`), `DirectoryUser`, `UserDirectory` (`search`, `find`, `findBy`). It never writes to
   Keycloak: roles belong to the application. `findBy()` re-checks the value case-insensitively, because Keycloak may
   return partial matches, and returns null for more than one match. Tests use a Guzzle MockHandler.
+- `Tracy\KeycloakPanel` (registered by the project in `tracy: bar:`, `tracy/tracy` only in require-dev and suggest):
+  the resource owner, the claims of the access and ID tokens (`decodeClaims()`, the payload only, the signature is not
+  checked), the values of the token response without the tokens, and with `UserDirectory` the directory user
+  (`find()` by the sub, its fields and representation; an `AdminException` is shown as text). It never prints a token.
 - Tests use a fake provider (`tests/Keycloak/KeycloakAdapter.phpt`); no Keycloak server is needed.
 
 ## Dependencies
 
 Composer constraints describe the package contract. Before changing integration behavior, inspect the source and the actual call sites in this package; do not infer runtime usage solely from dependency declarations.
-Development dependencies include nette/tester (^2.5), phpstan/phpstan (^2.0), phpstan/phpstan-nette (^2.0).
+Development dependencies include nette/tester (^2.5), phpstan/phpstan (^2.0), phpstan/phpstan-nette (^2.0), tracy/tracy (^2.10).
 
 ## Essential Commands
 

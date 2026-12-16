@@ -207,3 +207,26 @@ $user->representation;   // the user as Keycloak returned it
 value with a space cannot be searched (the parameter `q` of Keycloak). Errors of Keycloak throw
 `Drago\Keycloak\Admin\AdminException` (code = HTTP status, 0 when Keycloak is not available); `get()` of a field that is
 not in `fields` throws `InvalidArgumentException`, so a typo does not read as an empty value.
+
+## Keycloak Panel in Tracy
+
+While developing, the Tracy bar can show everything Keycloak gives about the signed-in user, so you can see which
+data you have before you map it (requires `tracy/tracy`):
+
+```neon
+tracy:
+	bar:
+		- Drago\Keycloak\Tracy\KeycloakPanel
+```
+
+The panel shows:
+
+- the resource owner of the sign-in (userinfo), as `KeycloakSessions` keeps it;
+- the claims of the access token and of the ID token (roles, scope, audience, the time of the sign-in…);
+- the other values of the token response: the expiration, the scope, whether there is a refresh token;
+- with the directory (the `admin` section), the user of the Admin REST API: the fields of the mapping and the whole
+  user as Keycloak returns it, with all its attributes, so you can pick the paths for `directory: fields`.
+
+The tokens themselves are never printed, only their claims, decoded for reading without checking the signature.
+A user signed in before the session kept the data of the sign-in is asked to sign in again. Nette adds bar panels
+only in debug mode, so the panel never runs in production.

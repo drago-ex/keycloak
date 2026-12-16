@@ -1,0 +1,34 @@
+<h1>Keycloak</h1>
+
+<div class="tracy-inner">
+			<h2>Resource owner (userinfo)</h2>
+					<pre class="tracy-dump tracy-light"
+><span class="tracy-toggle"><span class="tracy-dump-array">array</span> (2)</span>
+<div><span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>sub<span>'</span></span> => <span class="tracy-dump-string" title="6 characters"><span>'</span>user-1<span>'</span></span>
+<span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>preferred_username<span>'</span></span> => <span class="tracy-dump-string" title="4 characters"><span>'</span>jiri<span>'</span></span>
+</div></pre>
+					<h2>Access token (claims)</h2>
+					<pre class="tracy-dump tracy-light"
+><span class="tracy-toggle"><span class="tracy-dump-array">array</span> (2)</span>
+<div><span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>sub<span>'</span></span> => <span class="tracy-dump-string" title="6 characters"><span>'</span>user-1<span>'</span></span>
+<span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>realm_access<span>'</span></span> => <span class="tracy-toggle"><span class="tracy-dump-array">array</span> (1)</span>
+<div><span class="tracy-dump-indent">   |  </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>roles<span>'</span></span> => <span class="tracy-toggle"><span class="tracy-dump-array">array</span> (1)</span>
+<div><span class="tracy-dump-indent">   |  |  </span><span class="tracy-dump-number">0</span> => <span class="tracy-dump-string" title="14 characters"><span>'</span>offline_access<span>'</span></span>
+</div></div></div></pre>
+					<h2>ID token (claims)</h2>
+					<pre class="tracy-dump tracy-light"
+><span class="tracy-toggle"><span class="tracy-dump-array">array</span> (2)</span>
+<div><span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>auth_time<span>'</span></span> => <span class="tracy-dump-number">1700000000</span>
+<span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>acr<span>'</span></span> => <span class="tracy-dump-string"><span>'</span>1<span>'</span></span>
+</div></pre>
+					<h2>Token response (without the tokens)</h2>
+					<pre class="tracy-dump tracy-light"
+><span class="tracy-toggle"><span class="tracy-dump-array">array</span> (4)</span>
+<div><span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>expires<span>'</span></span> => <span class="tracy-dump-string" title="19 characters"><span>'</span>2026-12-16 12:03:25<span>'</span></span>
+<span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>hasExpired<span>'</span></span> => <span class="tracy-dump-bool">false</span>
+<span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>hasRefreshToken<span>'</span></span> => <span class="tracy-dump-bool">true</span>
+<span class="tracy-dump-indent">   </span><span class="tracy-dump-string"><span class='tracy-dump-lq'>'</span>scope<span>'</span></span> => <span class="tracy-dump-string" title="20 characters"><span>'</span>openid email profile<span>'</span></span>
+</div></pre>
+					<h2>Directory (Admin REST API)</h2>
+					<p>The directory is not configured (the admin section).</p>
+			</div>

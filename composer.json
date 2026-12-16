@@ -21,7 +21,11 @@
 	"require-dev": {
 		"nette/tester": "^2.5",
 		"phpstan/phpstan": "^2.0",
-		"phpstan/phpstan-nette": "^2.0"
+		"phpstan/phpstan-nette": "^2.0",
+		"tracy/tracy": "^2.10"
+	},
+	"suggest": {
+		"tracy/tracy": "For the Keycloak panel in the Tracy bar (Tracy\\KeycloakPanel)."
 	},
 	"autoload": {
 		"classmap": [

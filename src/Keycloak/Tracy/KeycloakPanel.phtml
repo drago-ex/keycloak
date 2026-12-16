@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+use Tracy\Dumper;
+use Tracy\Helpers;
+
+/**
+ * @var bool $signedIn
+ * @var array<string, array<mixed>|string> $sections
+ */
+?>
+<h1>Keycloak</h1>
+
+<div class="tracy-inner">
+<?php if (!$signedIn): ?>
+	<p>Sign in to see the data of Keycloak.</p>
+<?php else: ?>
+	<?php foreach ($sections as $title => $data): ?>
+		<h2><?= Helpers::escapeHtml($title) ?></h2>
+		<?php if (is_array($data)): ?>
+			<?= Dumper::toHtml($data, [Dumper::DEPTH => 6, Dumper::TRUNCATE => 500, Dumper::COLLAPSE_COUNT => 100, Dumper::LAZY => false]) ?>
+		<?php else: ?>
+			<p><?= Helpers::escapeHtml($data) ?></p>
+		<?php endif ?>
+	<?php endforeach ?>
+<?php endif ?>
+</div>
